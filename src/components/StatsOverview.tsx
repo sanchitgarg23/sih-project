@@ -34,7 +34,7 @@ const StatsOverview = () => {
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       {stats.map((stat, index) => (
         <Card key={index}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -44,8 +44,12 @@ const StatsOverview = () => {
             <stat.icon className={`h-5 w-5 ${stat.color}`} />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-foreground">{stat.value}</div>
-            <p className="text-xs text-muted-foreground mt-1">{stat.subtitle}</p>
+            <div className="text-2xl font-bold text-foreground">
+              {stat.value}
+            </div>
+            <p className="text-xs text-muted-foreground mt-1">
+              {stat.subtitle}
+            </p>
           </CardContent>
         </Card>
       ))}

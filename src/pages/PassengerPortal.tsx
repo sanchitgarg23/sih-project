@@ -3,11 +3,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { 
-  Search, 
-  MapPin, 
-  Clock, 
-  Users, 
+import {
+  Search,
+  MapPin,
+  Clock,
+  Users,
   Star,
   Navigation,
   Bookmark,
@@ -15,7 +15,7 @@ import {
   Bus,
   Route as RouteIcon,
   Calendar,
-  Phone
+  Phone,
 } from "lucide-react";
 
 const PassengerPortal = () => {
@@ -31,17 +31,17 @@ const PassengerPortal = () => {
       fare: "₹45",
       rating: 4.2,
       stops: 12,
-      duration: "1h 45m"
+      duration: "1h 45m",
     },
     {
-      id: "R-002", 
+      id: "R-002",
       name: "Ludhiana to Chandigarh",
       nextBus: "5 min",
       occupancy: 45,
       fare: "₹65",
       rating: 4.5,
       stops: 18,
-      duration: "2h 15m"
+      duration: "2h 15m",
     },
     {
       id: "R-003",
@@ -51,8 +51,8 @@ const PassengerPortal = () => {
       fare: "₹70",
       rating: 3.8,
       stops: 15,
-      duration: "2h 30m"
-    }
+      duration: "2h 30m",
+    },
   ];
 
   const upcomingBuses = [
@@ -64,28 +64,28 @@ const PassengerPortal = () => {
       occupancy: 68,
       capacity: 80,
       fare: "₹45",
-      amenities: ["AC", "WiFi", "USB Charging"]
+      amenities: ["AC", "WiFi", "USB Charging"],
     },
     {
       busNumber: "PB-1847",
-      route: "Ludhiana → Chandigarh", 
+      route: "Ludhiana → Chandigarh",
       departure: "2:22 PM",
       platform: "Platform 1",
       occupancy: 45,
       capacity: 80,
       fare: "₹65",
-      amenities: ["AC", "WiFi", "GPS Tracking"]
+      amenities: ["AC", "WiFi", "GPS Tracking"],
     },
     {
       busNumber: "CH-5623",
       route: "Chandigarh → Patiala",
-      departure: "2:30 PM", 
+      departure: "2:30 PM",
       platform: "Platform 2",
       occupancy: 62,
       capacity: 80,
       fare: "₹55",
-      amenities: ["AC", "USB Charging", "Emergency Contact"]
-    }
+      amenities: ["AC", "USB Charging", "Emergency Contact"],
+    },
   ];
 
   const getOccupancyColor = (occupancy: number) => {
@@ -101,12 +101,16 @@ const PassengerPortal = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="p-6 space-y-8">
       {/* Header */}
       <div className="text-center py-8 bg-gradient-to-r from-primary/10 to-accent/10 rounded-lg">
-        <h1 className="text-3xl font-bold text-foreground mb-2">Find Your Bus</h1>
-        <p className="text-muted-foreground mb-6">Real-time bus tracking for Punjab routes</p>
-        
+        <h1 className="text-3xl font-bold text-foreground mb-2">
+          Find Your Bus
+        </h1>
+        <p className="text-muted-foreground mb-6">
+          Real-time bus tracking for Punjab routes
+        </p>
+
         <div className="max-w-md mx-auto relative">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
@@ -133,11 +137,17 @@ const PassengerPortal = () => {
                 <div
                   key={route.id}
                   className="p-4 rounded-lg border border-border hover:border-primary/50 transition-colors cursor-pointer"
-                  onClick={() => setSelectedRoute(selectedRoute === route.id ? null : route.id)}
+                  onClick={() =>
+                    setSelectedRoute(
+                      selectedRoute === route.id ? null : route.id
+                    )
+                  }
                 >
                   <div className="flex items-center justify-between mb-3">
                     <div>
-                      <h4 className="font-semibold text-foreground">{route.name}</h4>
+                      <h4 className="font-semibold text-foreground">
+                        {route.name}
+                      </h4>
                       <div className="flex items-center space-x-4 text-sm text-muted-foreground">
                         <span className="flex items-center space-x-1">
                           <Clock className="h-3 w-3" />
@@ -154,14 +164,20 @@ const PassengerPortal = () => {
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="text-lg font-semibold text-foreground">{route.fare}</div>
-                      <div className="text-sm text-muted-foreground">per person</div>
+                      <div className="text-lg font-semibold text-foreground">
+                        {route.fare}
+                      </div>
+                      <div className="text-sm text-muted-foreground">
+                        per person
+                      </div>
                     </div>
                   </div>
-                  
+
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-3">
-                      <span className="text-sm text-muted-foreground">Next bus in:</span>
+                      <span className="text-sm text-muted-foreground">
+                        Next bus in:
+                      </span>
                       <Badge variant="default">{route.nextBus}</Badge>
                     </div>
                     <Badge variant={getOccupancyColor(route.occupancy) as any}>
@@ -199,20 +215,31 @@ const PassengerPortal = () => {
             </CardHeader>
             <CardContent className="space-y-4">
               {upcomingBuses.map((bus, index) => (
-                <div key={index} className="p-4 rounded-lg border border-border">
+                <div
+                  key={index}
+                  className="p-4 rounded-lg border border-border"
+                >
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center space-x-3">
                       <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
                         <Bus className="h-5 w-5 text-primary" />
                       </div>
                       <div>
-                        <div className="font-semibold text-foreground">{bus.busNumber}</div>
-                        <div className="text-sm text-muted-foreground">{bus.route}</div>
+                        <div className="font-semibold text-foreground">
+                          {bus.busNumber}
+                        </div>
+                        <div className="text-sm text-muted-foreground">
+                          {bus.route}
+                        </div>
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="text-lg font-semibold text-foreground">{bus.departure}</div>
-                      <div className="text-sm text-muted-foreground">{bus.platform}</div>
+                      <div className="text-lg font-semibold text-foreground">
+                        {bus.departure}
+                      </div>
+                      <div className="text-sm text-muted-foreground">
+                        {bus.platform}
+                      </div>
                     </div>
                   </div>
 
@@ -236,7 +263,9 @@ const PassengerPortal = () => {
                         </Badge>
                       ))}
                     </div>
-                    <div className="text-lg font-semibold text-foreground">{bus.fare}</div>
+                    <div className="text-lg font-semibold text-foreground">
+                      {bus.fare}
+                    </div>
                   </div>
                 </div>
               ))}
@@ -276,13 +305,21 @@ const PassengerPortal = () => {
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="p-3 rounded-lg bg-success/10 border border-success/20">
-                <div className="text-sm font-medium text-success">Service Normal</div>
-                <div className="text-xs text-muted-foreground">All routes operating on schedule</div>
+                <div className="text-sm font-medium text-success">
+                  Service Normal
+                </div>
+                <div className="text-xs text-muted-foreground">
+                  All routes operating on schedule
+                </div>
               </div>
-              
+
               <div className="p-3 rounded-lg bg-warning/10 border border-warning/20">
-                <div className="text-sm font-medium text-warning">Weather Alert</div>
-                <div className="text-xs text-muted-foreground">Light rain expected 4-6 PM</div>
+                <div className="text-sm font-medium text-warning">
+                  Weather Alert
+                </div>
+                <div className="text-xs text-muted-foreground">
+                  Light rain expected 4-6 PM
+                </div>
               </div>
             </CardContent>
           </Card>
@@ -297,8 +334,12 @@ const PassengerPortal = () => {
                 Contact Support
               </Button>
               <div className="text-sm text-muted-foreground">
-                <p><strong>Helpline:</strong> 1800-123-4567</p>
-                <p><strong>Hours:</strong> 5 AM - 11 PM</p>
+                <p>
+                  <strong>Helpline:</strong> 1800-123-4567
+                </p>
+                <p>
+                  <strong>Hours:</strong> 5 AM - 11 PM
+                </p>
               </div>
             </CardContent>
           </Card>
